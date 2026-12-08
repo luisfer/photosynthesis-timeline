@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ไทม์ไลน์ประวัติการค้นคว้าเรื่องการสังเคราะห์ด้วยแสง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@200;300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 id="page-title" class="site-title"></h1>
+      <p id="page-subtitle" class="site-subtitle"></p>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <section class="timeline" id="timeline" aria-label="ไทม์ไลน์การค้นพบเรื่องการสังเคราะห์ด้วยแสง">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <ol class="timeline-list" id="timeline-list"></ol>
+      </section>
+
+      <section class="path-section" id="path-section" aria-labelledby="path-heading">
+        <h2 id="path-heading" class="path-heading"></h2>
+        <div class="path-strip" id="path-strip" role="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="teacher-note" class="teacher-note"></p>
+      <p class="credit-line">เนื้อหาโดย อทิตา เสนาใหญ่ (Athita Senayai), โรงเรียนมหิดลวิทยานุสรณ์ · Mahidol Wittayanusorn School</p>
+    </div>
+  </footer>
+
+  <!-- UI icon templates -->
+  <template id="icon-arrow-down">
+    <svg class="bridge-arrow-icon" viewBox="0 0 20 24" width="20" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 3v17" />
+      <path d="M5 15l5 5 5-5" />
+    </svg>
+  </template>
+
+  <template id="icon-arrow-right">
+    <svg class="path-arrow-icon" viewBox="0 0 24 16" width="24" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 8h18" />
+      <path d="M15 3l5 5-5 5" />
+    </svg>
+  </template>
+
+  <!-- Entry 1: Van Helmont (1648) — willow sapling in a covered tub of soil, with a balance scale beside it -->
+  <template data-id="1">
+    <svg class="entry-svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="18" y1="142" x2="222" y2="142" stroke-opacity="0.25" />
+      <!-- Covered tub of soil -->
+      <path d="M40 96 L48 142 H104 L112 96 Z" fill="currentColor" fill-opacity="0.08" />
+      <line x1="43" y1="112" x2="109" y2="112" stroke-opacity="0.45" />
+      <line x1="45" y1="128" x2="107" y2="128" stroke-opacity="0.45" />
+      <rect x="35" y="90" width="82" height="6" rx="2" fill="currentColor" fill-opacity="0.14" />
+      <!-- Willow sapling -->
+      <path d="M76 90 V42" />
+      <path d="M76 58 C64 46, 52 50, 48 60" />
+      <path d="M76 52 C88 42, 100 48, 104 60" />
+      <path d="M76 44 C70 30, 62 28, 56 36" />
+      <path d="M76 44 C82 30, 92 28, 98 38" />
+      <ellipse cx="48" cy="65" rx="3" ry="7" transform="rotate(14 48 65)" fill="currentColor" fill-opacity="0.14" />
+      <ellipse cx="56" cy="41" rx="3" ry="7" transform="rotate(18 56 41)" fill="currentColor" fill-opacity="0.14" />
+      <ellipse cx="76" cy="30" rx="3.5" ry="8" fill="currentColor" fill-opacity="0.14" />
+      <ellipse cx="98" cy="43" rx="3" ry="7" transform="rotate(-18 98 43)" fill="currentColor" fill-opacity="0.14" />
+      <ellipse cx="104" cy="65" rx="3" ry="7" transform="rotate(-14 104 65)" fill="currentColor" fill-opacity="0.14" />
+      <!-- Balance scale -->
+      <path d="M161 142 H195 M168 142 L178 134 L188 142" />
+      <line x1="178" y1="134" x2="178" y2="66" />
+      <circle cx="178" cy="64" r="2.5" fill="currentColor" fill-opacity="0.2" />
+      <line x1="146" y1="68" x2="210" y2="68" />
+      <path d="M146 68 L137 104 M146 68 L155 104" stroke-opacity="0.7" />
+      <path d="M135 104 Q146 113 157 104 Z" fill="currentColor" fill-opacity="0.1" />
+      <path d="M210 68 L201 104 M210 68 L219 104" stroke-opacity="0.7" />
+      <path d="M199 104 Q210 113 221 104 Z" fill="currentColor" fill-opacity="0.1" />
+      <rect x="206" y="96" width="8" height="8" rx="1" fill="currentColor" fill-opacity="0.16" />
+    </svg>
+  </template>
+
+  <!-- Entry 2: Priestley (1772) — sealed glass bell jar with burning candle, small mouse and green potted plant -->
+  <template data-id="2">
+    <svg class="entry-svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="26" y1="144" x2="214" y2="144" stroke-opacity="0.25" />
+      <!-- Sealed base & bell jar -->
+      <rect x="46" y="138" width="148" height="6" rx="2" fill="currentColor" fill-opacity="0.1" />
+      <path d="M58 138 V78 A62 62 0 0 1 182 78 V138" fill="currentColor" fill-opacity="0.04" />
+      <circle cx="120" cy="13" r="4" />
+      <path d="M72 64 A52 52 0 0 1 92 38" stroke-opacity="0.35" />
+      <!-- Burning candle (left) -->
+      <rect x="75" y="102" width="12" height="36" rx="1.5" fill="currentColor" fill-opacity="0.08" />
+      <line x1="81" y1="102" x2="81" y2="96" />
+      <path d="M81 80 C86 87, 86 94, 81 96 C76 94, 76 87, 81 80 Z" fill="currentColor" fill-opacity="0.18" />
+      <line x1="81" y1="73" x2="81" y2="76" stroke-opacity="0.5" />
+      <line x1="71" y1="81" x2="74" y2="83" stroke-opacity="0.5" />
+      <line x1="91" y1="81" x2="88" y2="83" stroke-opacity="0.5" />
+      <!-- Small mouse (center) -->
+      <path d="M106 138 C106 128, 118 124, 126 129 C130 131, 132 135, 132 138 Z" fill="currentColor" fill-opacity="0.12" />
+      <circle cx="111" cy="127" r="3.5" fill="currentColor" fill-opacity="0.08" />
+      <circle cx="109" cy="133" r="0.8" fill="currentColor" />
+      <path d="M132 136 C137 136, 139 131, 135 129" />
+      <!-- Potted green plant (right) -->
+      <path d="M145 116 L149 138 H167 L171 116 Z" fill="currentColor" fill-opacity="0.1" />
+      <line x1="143" y1="116" x2="173" y2="116" />
+      <path d="M158 116 V74" />
+      <path d="M158 104 C146 100, 142 90, 148 86 C154 88, 158 96, 158 104 Z" fill="currentColor" fill-opacity="0.15" />
+      <path d="M158 96 C170 92, 174 82, 168 78 C162 80, 158 88, 158 96 Z" fill="currentColor" fill-opacity="0.15" />
+      <path d="M158 84 C148 78, 146 68, 154 66 C158 70, 159 77, 158 84 Z" fill="currentColor" fill-opacity="0.15" />
+      <path d="M158 76 C164 66, 170 66, 168 74 C165 78, 161 78, 158 76 Z" fill="currentColor" fill-opacity="0.15" />
+    </svg>
+  </template>
+
+  <!-- Entry 3: Ingenhousz (1779) — two bell jars with green plants, sun vs crescent moon -->
+  <template data-id="3">
+    <svg class="entry-svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="18" y1="144" x2="222" y2="144" stroke-opacity="0.25" />
+      <line x1="120" y1="16" x2="120" y2="144" stroke-dasharray="3 4" stroke-opacity="0.3" />
+      <!-- Sun (left) -->
+      <circle cx="62" cy="28" r="8" fill="currentColor" fill-opacity="0.14" />
+      <path d="M62 14v3 M62 39v3 M48 28h3 M73 28h3 M52 18l2 2 M70 36l2 2 M72 18l-2 2 M54 36l-2 2" />
+      <!-- Sunlit bell jar -->
+      <rect x="24" y="139" width="76" height="5" rx="2" fill="currentColor" fill-opacity="0.1" />
+      <path d="M30 139 V92 A32 32 0 0 1 94 92 V139" fill="currentColor" fill-opacity="0.05" />
+      <circle cx="62" cy="57" r="2.5" />
+      <!-- Sunlit plant + O2 bubbles -->
+      <path d="M52 122 L55 139 H69 L72 122 Z" fill="currentColor" fill-opacity="0.1" />
+      <path d="M62 122 V92" />
+      <path d="M62 112 C51 108, 48 100, 54 98 C59 100, 62 106, 62 112 Z" fill="currentColor" fill-opacity="0.16" />
+      <path d="M62 106 C73 102, 76 94, 70 92 C65 94, 62 100, 62 106 Z" fill="currentColor" fill-opacity="0.16" />
+      <path d="M62 96 C57 88, 62 82, 66 88 C66 92, 64 95, 62 96 Z" fill="currentColor" fill-opacity="0.16" />
+      <circle cx="51" cy="84" r="2.2" fill="currentColor" fill-opacity="0.14" />
+      <circle cx="69" cy="76" r="2.6" fill="currentColor" fill-opacity="0.14" />
+      <circle cx="58" cy="71" r="1.8" fill="currentColor" fill-opacity="0.14" />
+      <!-- Crescent moon (right) -->
+      <path d="M181 20 A9 9 0 1 0 185 35 A7 7 0 1 1 181 20 Z" fill="currentColor" fill-opacity="0.14" />
+      <circle cx="194" cy="22" r="1" fill="currentColor" />
+      <circle cx="164" cy="34" r="1" fill="currentColor" />
+      <!-- Dark bell jar -->
+      <rect x="140" y="139" width="76" height="5" rx="2" fill="currentColor" fill-opacity="0.1" />
+      <path d="M146 139 V92 A32 32 0 0 1 210 92 V139" fill="currentColor" fill-opacity="0.09" />
+      <circle cx="178" cy="57" r="2.5" />
+      <!-- Plant in dark (no bubbles) -->
+      <path d="M168 122 L171 139 H185 L188 122 Z" fill="currentColor" fill-opacity="0.1" />
+      <path d="M178 122 V94" />
+      <path d="M178 112 C167 110, 165 103, 170 101 C175 102, 178 107, 178 112 Z" fill="currentColor" fill-opacity="0.12" />
+      <path d="M178 106 C189 104, 191 97, 186 95 C181 96, 178 101, 178 106 Z" fill="currentColor" fill-opacity="0.12" />
+      <path d="M178 97 C174 90, 178 86, 182 91 C182 94, 180 96, 178 97 Z" fill="currentColor" fill-opacity="0.12" />
+    </svg>
+  </template>
+
+  <!-- Entry 4: de Saussure (1804) — balance scale comparing plant's weight gain with a small CO2 flask -->
+  <template data-id="4">
+    <svg class="entry-svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="20" y1="144" x2="220" y2="144" stroke-opacity="0.25" />
+      <!-- Scale stand & tilted beam (plant side heavier/lower) -->
+      <path d="M98 144 H142 M108 144 L120 132 L132 144" fill="currentColor" fill-opacity="0.08" />
+      <line x1="120" y1="132" x2="120" y2="46" />
+      <line x1="120" y1="46" x2="115" y2="33" />
+      <circle cx="120" cy="46" r="3" fill="currentColor" fill-opacity="0.18" />
+      <line x1="56" y1="60" x2="184" y2="38" />
+      <!-- Left pan (lower — plant gained more mass) -->
+      <path d="M56 60 L38 114 M56 60 L74 114" stroke-opacity="0.65" />
+      <path d="M34 114 Q56 125 78 114 Z" fill="currentColor" fill-opacity="0.1" />
+      <!-- Potted plant on left pan -->
+      <path d="M47 98 L49 114 H63 L65 98 Z" fill="currentColor" fill-opacity="0.12" />
+      <path d="M56 98 V68" />
+      <path d="M56 90 C44 86, 42 78, 48 76 C53 78, 56 84, 56 90 Z" fill="currentColor" fill-opacity="0.16" />
+      <path d="M56 84 C68 80, 70 72, 64 70 C59 72, 56 78, 56 84 Z" fill="currentColor" fill-opacity="0.16" />
+      <path d="M56 74 C51 64, 56 58, 61 64 C61 69, 59 72, 56 74 Z" fill="currentColor" fill-opacity="0.16" />
+      <!-- Right pan (higher — small CO2 flask) -->
+      <path d="M184 38 L166 90 M184 38 L202 90" stroke-opacity="0.65" />
+      <path d="M162 90 Q184 101 206 90 Z" fill="currentColor" fill-opacity="0.1" />
+      <!-- Small CO2 flask -->
+      <path d="M179 62 H189 M181 62 V71 L172 86 A3 3 0 0 0 175 90 H193 A3 3 0 0 0 196 86 L187 71 V62" fill="currentColor" fill-opacity="0.08" />
+      <text x="184" y="114" text-anchor="middle" fill="currentColor" stroke="none" font-size="11" font-weight="600">CO₂</text>
+      <text x="56" y="137" text-anchor="middle" fill="currentColor" stroke="none" font-size="10" font-weight="400" opacity="0.85">+ H₂O</text>
+    </svg>
+  </template>
+
+  <!-- Entry 5: van Niel (1930) — flask of purple sulfur bacteria with sulfur (S) grains settling & light ray -->
+  <template data-id="5">
+    <svg class="entry-svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="26" y1="142" x2="214" y2="142" stroke-opacity="0.25" />
+      <!-- Light rays from upper left -->
+      <path d="M30 28 L66 56 M61 57 L67 57 L66 51" />
+      <path d="M22 44 L58 72 M53 73 L59 73 L58 67" />
+      <path d="M44 18 L76 44 M71 45 L77 45 L76 39" />
+      <!-- Erlenmeyer flask -->
+      <line x1="106" y1="28" x2="134" y2="28" />
+      <path d="M110 28 V56 L78 134 A6 6 0 0 0 84 142 H156 A6 6 0 0 0 162 134 L130 56 V28" />
+      <!-- Liquid level -->
+      <path d="M97 88 Q108 85 120 88 T143 88 L161 134 A6 6 0 0 1 156 142 H84 A6 6 0 0 1 79 134 Z" fill="currentColor" fill-opacity="0.08" />
+      <!-- Purple sulfur bacteria (curved rods) -->
+      <path d="M102 100 C106 96, 111 98, 114 102" stroke-width="2" />
+      <path d="M124 98 C129 96, 133 99, 136 103" stroke-width="2" />
+      <path d="M112 112 C116 109, 122 110, 126 114" stroke-width="2" />
+      <path d="M96 116 C100 113, 104 115, 107 118" stroke-width="2" />
+      <path d="M132 114 C136 111, 141 113, 144 117" stroke-width="2" />
+      <!-- Sulfur (S) grains settling at bottom -->
+      <polygon points="94,136 98,131 102,136 99,140" fill="currentColor" fill-opacity="0.22" />
+      <polygon points="108,135 113,130 117,136 111,140" fill="currentColor" fill-opacity="0.22" />
+      <polygon points="122,136 127,131 131,137 125,140" fill="currentColor" fill-opacity="0.22" />
+      <polygon points="136,135 141,130 146,136 140,140" fill="currentColor" fill-opacity="0.22" />
+      <line x1="120" y1="120" x2="120" y2="127" stroke-opacity="0.5" />
+      <!-- Labels -->
+      <text x="180" y="64" fill="currentColor" stroke="none" font-size="11" font-weight="600">H₂S</text>
+      <path d="M174 60 H144 M148 57 L144 60 L148 63" stroke-opacity="0.6" />
+      <path d="M150 135 H176" stroke-opacity="0.5" stroke-dasharray="2 3" />
+      <text x="182" y="139" fill="currentColor" stroke="none" font-size="12" font-weight="600">S</text>
+    </svg>
+  </template>
+
+  <!-- Entry 6: Ruben & Kamen (1941) — two flasks of Chlorella: H2-18O vs C-18O2 with O2 bubbles rising -->
+  <template data-id="6">
+    <svg class="entry-svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="18" y1="134" x2="222" y2="134" stroke-opacity="0.25" />
+      <!-- Left flask: H2-18O -->
+      <line x1="58" y1="54" x2="78" y2="54" />
+      <path d="M61 54 V72 L38 126 A5 5 0 0 0 43 134 H93 A5 5 0 0 0 98 126 L75 72 V54" />
+      <path d="M49 100 H87 L98 126 A5 5 0 0 1 93 134 H43 A5 5 0 0 1 38 126 Z" fill="currentColor" fill-opacity="0.1" />
+      <!-- Chlorella algae dots (left) -->
+      <circle cx="56" cy="116" r="3" fill="currentColor" fill-opacity="0.18" />
+      <circle cx="68" cy="122" r="3" fill="currentColor" fill-opacity="0.18" />
+      <circle cx="79" cy="114" r="2.8" fill="currentColor" fill-opacity="0.18" />
+      <circle cx="65" cy="110" r="2.4" fill="currentColor" fill-opacity="0.18" />
+      <!-- Rising 18O2 bubbles (left) -->
+      <circle cx="68" cy="44" r="3" fill="currentColor" fill-opacity="0.2" />
+      <circle cx="62" cy="33" r="3.6" fill="currentColor" fill-opacity="0.2" />
+      <circle cx="72" cy="23" r="2.5" fill="currentColor" fill-opacity="0.2" />
+      <text x="84" y="34" fill="currentColor" stroke="none" font-size="11" font-weight="600">¹⁸O₂</text>
+      <text x="68" y="151" text-anchor="middle" fill="currentColor" stroke="none" font-size="11" font-weight="600">H₂¹⁸O</text>
+      <!-- Right flask: C18O2 -->
+      <line x1="162" y1="54" x2="182" y2="54" />
+      <path d="M165 54 V72 L142 126 A5 5 0 0 0 147 134 H197 A5 5 0 0 0 202 126 L179 72 V54" />
+      <path d="M153 100 H191 L202 126 A5 5 0 0 1 197 134 H147 A5 5 0 0 1 142 126 Z" fill="currentColor" fill-opacity="0.07" />
+      <!-- Chlorella algae dots (right) -->
+      <circle cx="160" cy="116" r="3" fill="currentColor" fill-opacity="0.15" />
+      <circle cx="172" cy="122" r="3" fill="currentColor" fill-opacity="0.15" />
+      <circle cx="183" cy="114" r="2.8" fill="currentColor" fill-opacity="0.15" />
+      <circle cx="169" cy="110" r="2.4" fill="currentColor" fill-opacity="0.15" />
+      <!-- Rising normal O2 bubbles (right) -->
+      <circle cx="172" cy="44" r="2.8" />
+      <circle cx="166" cy="33" r="3.2" />
+      <circle cx="176" cy="23" r="2.2" />
+      <text x="188" y="34" fill="currentColor" stroke="none" font-size="11" font-weight="400" opacity="0.8">O₂</text>
+      <text x="172" y="151" text-anchor="middle" fill="currentColor" stroke="none" font-size="11" font-weight="600">C¹⁸O₂</text>
+    </svg>
+  </template>
+
+  <!-- Entry 7: Robin Hill (1932*) — test tube of isolated spinach chloroplasts with Fe3+, sun rays, O2 bubbles -->
+  <template data-id="7">
+    <svg class="entry-svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="28" y1="144" x2="212" y2="144" stroke-opacity="0.25" />
+      <!-- Sun rays from left -->
+      <circle cx="38" cy="32" r="7" fill="currentColor" fill-opacity="0.14" />
+      <path d="M50 42 L84 64 M79 65 L85 65 L83 59" />
+      <path d="M40 52 L78 78 M73 79 L79 79 L77 73" />
+      <!-- Test tube -->
+      <line x1="96" y1="40" x2="136" y2="40" />
+      <path d="M100 40 V122 A16 16 0 0 0 132 122 V40" />
+      <path d="M100 68 Q116 72 132 68 V122 A16 16 0 0 1 100 122 Z" fill="currentColor" fill-opacity="0.09" />
+      <!-- Isolated chloroplasts inside tube -->
+      <ellipse cx="111" cy="88" rx="6" ry="3.5" transform="rotate(-15 111 88)" fill="currentColor" fill-opacity="0.18" />
+      <ellipse cx="122" cy="102" rx="6" ry="3.5" transform="rotate(18 122 102)" fill="currentColor" fill-opacity="0.18" />
+      <ellipse cx="111" cy="114" rx="6" ry="3.5" transform="rotate(-8 111 114)" fill="currentColor" fill-opacity="0.18" />
+      <ellipse cx="120" cy="124" rx="5.5" ry="3.2" transform="rotate(10 120 124)" fill="currentColor" fill-opacity="0.18" />
+      <!-- Rising O2 bubbles -->
+      <circle cx="112" cy="56" r="2.2" fill="currentColor" fill-opacity="0.14" />
+      <circle cx="119" cy="45" r="2.6" fill="currentColor" fill-opacity="0.14" />
+      <circle cx="114" cy="29" r="3" fill="currentColor" fill-opacity="0.16" />
+      <circle cx="123" cy="20" r="2.2" fill="currentColor" fill-opacity="0.16" />
+      <text x="133" y="26" fill="currentColor" stroke="none" font-size="11" font-weight="600">O₂</text>
+      <!-- Ferric salt addition & reduction -->
+      <path d="M168 62 H142 M146 59 L142 62 L146 65" />
+      <text x="174" y="66" fill="currentColor" stroke="none" font-size="11" font-weight="600">Fe³⁺</text>
+      <path d="M185 75 V92 M182 88 L185 92 L188 88" stroke-opacity="0.65" />
+      <text x="174" y="108" fill="currentColor" stroke="none" font-size="11" font-weight="600">Fe²⁺</text>
+    </svg>
+  </template>
+
+  <!-- Entry 8: Daniel Arnon and colleagues (1951*) — isolated chloroplast; lit making ATP + NADPH, dark with CO2 making sugar -->
+  <template data-id="8">
+    <svg class="entry-svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="120" y1="22" x2="120" y2="146" stroke-dasharray="3 4" stroke-opacity="0.3" />
+      <!-- Left: Lit chloroplast -> ATP + NADPH -->
+      <circle cx="58" cy="28" r="7" fill="currentColor" fill-opacity="0.14" />
+      <path d="M58 15v3 M58 38v3 M45 28h3 M68 28h3 M49 19l2 2 M65 35l2 2 M67 19l-2 2 M51 35l-2 2" />
+      <path d="M58 45 V56 M55 53 L58 56 L61 53" stroke-opacity="0.7" />
+      <ellipse cx="58" cy="76" rx="28" ry="14" fill="currentColor" fill-opacity="0.1" />
+      <path d="M44 73 h8 M44 77 h8 M56 71 h8 M56 75 h8 M56 79 h8 M68 74 h7 M68 78 h7" stroke-opacity="0.7" />
+      <path d="M58 94 V112 M55 108 L58 112 L61 108" />
+      <rect x="16" y="118" width="84" height="24" rx="12" fill="currentColor" fill-opacity="0.08" />
+      <text x="58" y="134" text-anchor="middle" fill="currentColor" stroke="none" font-size="10" font-weight="600">ATP + NADPH</text>
+      <!-- Bridge arrow transferring ATP + NADPH to dark experiment -->
+      <path d="M100 130 H126 V80 H144 M140 77 L144 80 L140 83" stroke-opacity="0.55" />
+      <!-- Right: Dark chloroplast + CO2 -> Sugar -->
+      <path d="M164 21 A7 7 0 1 0 167 33 A5.5 5.5 0 1 1 164 21 Z" fill="currentColor" fill-opacity="0.14" />
+      <text x="196" y="31" text-anchor="middle" fill="currentColor" stroke="none" font-size="11" font-weight="600">CO₂</text>
+      <path d="M196 36 V56 M193 53 L196 56 L199 53" stroke-opacity="0.7" />
+      <ellipse cx="182" cy="76" rx="28" ry="14" fill="currentColor" fill-opacity="0.07" />
+      <path d="M168 73 h8 M168 77 h8 M180 71 h8 M180 75 h8 M180 79 h8 M192 74 h7 M192 78 h7" stroke-opacity="0.55" />
+      <path d="M182 94 V110 M179 106 L182 110 L185 106" />
+      <!-- Glucose hexagon ring -->
+      <polygon points="182,116 194,122 194,134 182,140 170,134 170,122" fill="currentColor" fill-opacity="0.14" />
+      <text x="206" y="133" fill="currentColor" stroke="none" font-size="9.5" font-weight="600">น้ำตาล</text>
+    </svg>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

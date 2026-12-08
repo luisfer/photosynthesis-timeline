@@ -1,0 +1,487 @@
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --text: #1F2421;
+  --muted: #8A8F8B;
+  --accent: #2F7D4F;
+  --accent-soft: rgba(47, 125, 79, 0.08);
+  --accent-line: rgba(47, 125, 79, 0.34);
+  --border: rgba(31, 36, 33, 0.08);
+  --border-subtle: rgba(31, 36, 33, 0.06);
+  --max-width: 1100px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans Thai", "Noto Sans", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+/* Header */
+.site-header {
+  padding: 56px 0 36px;
+  text-align: center;
+}
+
+.site-title {
+  margin: 0 auto;
+  max-width: 1000px;
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  font-weight: 200;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.site-subtitle {
+  margin: 14px auto 0;
+  max-width: 680px;
+  font-size: 0.98rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* Main timeline */
+.site-main {
+  padding-bottom: 56px;
+}
+
+.timeline {
+  position: relative;
+  padding: 28px 0 28px;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 9px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--accent-line) 36px,
+    var(--accent-line) calc(100% - 36px),
+    transparent
+  );
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* Scroll reveal (enabled only when JS adds .js-reveal) */
+.js-reveal .timeline-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-reveal .timeline-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 64px;
+}
+
+.timeline-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--bg);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+/* Card */
+.timeline-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 20px 22px;
+  box-shadow: 0 1px 2px rgba(31, 36, 33, 0.025), 0 8px 24px rgba(31, 36, 33, 0.02);
+  min-width: 0;
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.group-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
+
+.card-year {
+  margin: 4px 0 0;
+  font-size: clamp(2.65rem, 11vw, 3.85rem);
+  font-weight: 200;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.card-researcher {
+  margin: 2px 0 0;
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Inline SVG illustration */
+.card-figure {
+  margin: 20px 0 22px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--accent);
+}
+
+.entry-svg {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+/* Four structured parts */
+.card-sections {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-part {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.part-label {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.5;
+}
+
+.part-value {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+/* Limits bridge */
+.card-part--limits {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(31, 36, 33, 0.12);
+}
+
+.card-part--limits .part-label {
+  color: var(--muted);
+}
+
+.card-part--limits .part-value {
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.limits-bridge {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  color: var(--accent);
+  opacity: 0.75;
+}
+
+.bridge-arrow-icon {
+  display: block;
+}
+
+/* Path of knowledge strip */
+.path-section {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.path-heading {
+  margin: 0 0 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+}
+
+.path-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-line) transparent;
+}
+
+.path-step {
+  flex: 0 0 210px;
+  scroll-snap-align: start;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.path-step-num {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.path-step-text {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.62;
+  color: var(--text);
+}
+
+.path-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+/* Footer */
+.site-footer {
+  padding: 36px 0 64px;
+  border-top: 1px solid var(--border);
+}
+
+.teacher-note {
+  margin: 0 auto;
+  max-width: 820px;
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.credit-line {
+  margin: 22px auto 0;
+  max-width: 820px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* Error fallback */
+.load-error {
+  text-align: center;
+  color: var(--muted);
+  padding: 48px 16px;
+  font-size: 0.95rem;
+}
+
+/* Desktop layout (>= 800px): centred line with alternating left/right cards */
+@media (min-width: 800px) {
+  .container {
+    padding-inline: 36px;
+  }
+
+  .site-header {
+    padding: 76px 0 44px;
+  }
+
+  .timeline {
+    padding: 36px 0 40px;
+  }
+
+  .timeline-line {
+    left: 50%;
+    transform: translateX(-0.5px);
+  }
+
+  .timeline-list {
+    gap: 44px;
+  }
+
+  .timeline-item {
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .timeline-marker {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 72px;
+  }
+
+  /* Subtle horizontal tick connecting dot to the active card */
+  .timeline-marker::before {
+    content: "";
+    position: absolute;
+    top: 77px;
+    width: 24px;
+    height: 1px;
+    background-color: var(--accent-line);
+  }
+
+  .timeline-item--left .timeline-card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .timeline-item--left .timeline-marker::before {
+    right: 50%;
+    margin-right: 6px;
+  }
+
+  .timeline-item--right .timeline-card {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .timeline-item--right .timeline-marker::before {
+    left: 50%;
+    margin-left: 6px;
+  }
+
+  .timeline-card {
+    padding: 30px 30px 26px;
+  }
+
+  .card-year {
+    font-size: 3.75rem;
+  }
+
+  .card-figure {
+    margin: 22px 0 24px;
+    padding: 14px 12px;
+  }
+
+  .path-section {
+    margin-top: 72px;
+    padding-top: 48px;
+  }
+
+  .teacher-note,
+  .credit-line {
+    text-align: center;
+  }
+}
+
+/* Wide desktop: show all path-of-knowledge steps together in one balanced horizontal strip */
+@media (min-width: 1080px) {
+  .path-strip {
+    overflow-x: visible;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+
+  .path-step {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 14px 12px;
+  }
+
+  .path-step-text {
+    font-size: 0.82rem;
+    line-height: 1.58;
+  }
+
+  .path-arrow-icon {
+    width: 18px;
+    height: 14px;
+  }
+}
+
+/* Reduced motion: disable scroll reveal animation */
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .timeline-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
