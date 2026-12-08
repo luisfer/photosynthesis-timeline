@@ -5,6 +5,56 @@
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function setupThemeToggle() {
+    const button = document.getElementById('theme-toggle');
+    if (!button) {
+      return;
+    }
+
+    const mediaQuery = window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: dark)')
+      : null;
+
+    function getCurrentTheme() {
+      const current = document.documentElement.dataset.theme;
+      if (current === 'dark' || current === 'light') {
+        return current;
+      }
+      return mediaQuery && mediaQuery.matches ? 'dark' : 'light';
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const isDark = theme === 'dark';
+      const label = isDark ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('title', label);
+      button.setAttribute('aria-pressed', String(isDark));
+    }
+
+    applyTheme(getCurrentTheme());
+
+    button.addEventListener('click', function () {
+      const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+    });
+
+    if (mediaQuery && typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', function (event) {
+        let saved = null;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch (e) {}
+        if (saved !== 'light' && saved !== 'dark') {
+          applyTheme(event.matches ? 'dark' : 'light');
+        }
+      });
+    }
+  }
+
   function cloneTemplate(selector) {
     const tpl = document.querySelector(selector);
     return tpl ? tpl.content.cloneNode(true) : null;
@@ -43,6 +93,7 @@
     const li = document.createElement('li');
     const sideClass = index % 2 === 0 ? 'timeline-item--left' : 'timeline-item--right';
     li.className = 'timeline-item ' + sideClass;
+    li.style.setProperty('--row-start', String(index + 1));
 
     const marker = document.createElement('div');
     marker.className = 'timeline-marker';
@@ -178,6 +229,8 @@
   }
 
   async function init() {
+    setupThemeToggle();
+
     const listEl = document.getElementById('timeline-list');
     try {
       const response = await fetch('timeline.th.json');
